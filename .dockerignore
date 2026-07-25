@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+.claude
+docs
+**/__pycache__
+**/*.py[oc]
+*.egg-info
+frontend/node_modules
+frontend/dist
+*.db
+*.db-wal
+*.db-shm
+.env

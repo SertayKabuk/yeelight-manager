@@ -38,6 +38,25 @@ colour swatches and picker, white temperature, colour flow, a sleep timer,
 "save as default", renaming, and scenes that can be captured from one bulb and
 applied to a selection or to all of them.
 
+### Docker
+
+`.github/workflows/docker-publish.yml` builds the image for `linux/amd64` and
+`linux/arm64` on every push to `main` and every `v*` tag and publishes the
+multi-architecture manifest to GitHub Container Registry as
+`ghcr.io/<owner>/<repo>` (`latest`, the branch name, the version and the commit
+sha). Pull requests build the image without pushing.
+
+```sh
+docker run -d --network host \
+  -v yeelight-data:/data \
+  ghcr.io/sertaykabuk/yeelight-manager:latest
+```
+
+Discovery is multi-cast and the bulbs answer to the host's LAN address, so
+`--network host` is required; on a bridge network the app can only reach bulbs
+addressed explicitly by IP. The database lives in `/data` (`YEELIGHT_DB`), so
+keep a volume there for the known bulbs, scenes and activity.
+
 ### Storage
 
 SQLite (`yeelight.db`, override with `YEELIGHT_DB`) keeps the bulbs that have
